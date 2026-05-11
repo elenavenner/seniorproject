@@ -1,0 +1,41 @@
+```{python}
+import sys
+from pathlib import Path
+
+# Add workspace root to path so we can import settings
+sys.path.insert(0, str(Path.cwd().parent))
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+import dss
+from dss import plot
+plot.enable()
+from dss.enums import SolveModes
+
+dss = dss.DSS
+
+from settings import DATA_DIR
+print(f"DATA_DIR: {DATA_DIR}")
+```
+
+```{python}
+# Load the IEEE 13-Bus test case
+p2ieee13 = DATA_DIR / "IEEETestCases/13Bus/IEEE13Nodeckt.dss"
+dss(f'Redirect "{p2ieee13}"')
+
+circuit = dss.ActiveCircuit
+print(f"Loads:  {circuit.Loads.Count}")
+print(f"Lines:  {circuit.Lines.Count}")
+print(f"Buses:  {len(circuit.Buses)}")
+```
+
+```{python}
+# Solve and inspect voltages
+circuit.Solution.Mode = SolveModes.SnapShot
+circuit.Solution.Solve()
+
+voltages = circuit.AllBusVmag
+print(f"Bus voltages (V): {voltages}")
+```

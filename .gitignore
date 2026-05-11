@@ -1,0 +1,11 @@
+# Large data directories (IEEE test cases, DSS source files)
+elena_opendss/data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# macOS
+.DS_Store

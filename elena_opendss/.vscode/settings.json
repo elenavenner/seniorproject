@@ -1,0 +1,6 @@
+{
+    "python.analysis.extraPaths": [
+        "/Users/elena/Library/CloudStorage/OneDrive-CalPoly/senior_project_master/elena_opendss",
+        "/Users/elena/Library/CloudStorage/OneDrive-CalPoly/senior_project_master/lemur_opendss/python"
+    ]
+}

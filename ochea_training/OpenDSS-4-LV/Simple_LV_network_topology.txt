@@ -1,0 +1,6 @@
+sourcebus, 0, 0
+busbar, 10, 0
+A, 20, 0
+MPANone, 25,5
+MPANtwo, 25, 0
+MPANthree, 25, -5
