@@ -53,7 +53,7 @@ uv sync
 
 Or with pip:
 ```bash
-pip install dss-python numpy matplotlib pandas altdss
+pip install dss-python numpy matplotlib pandas altdss notebook
 ```
 
 ### Test case data
