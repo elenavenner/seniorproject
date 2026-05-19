@@ -42,7 +42,7 @@ senior_project_master/
 
 ### Prerequisites
 - Python 3.11
-- [uv](https://github.com/astral-sh/uv) or pip
+- [uv](https://github.com/astral-sh/uv)
 
 ### Install dependencies
 
@@ -51,10 +51,6 @@ cd elena_opendss
 uv sync
 ```
 
-Or with pip:
-```bash
-pip install dss-python numpy matplotlib pandas altdss notebook
-```
 
 ### Test case data
 
