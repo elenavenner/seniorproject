@@ -42,7 +42,7 @@ senior_project_master/
 
 ### Prerequisites
 - Python 3.11
-- [uv](https://github.com/astral-sh/uv) (recommended) or pip
+- [uv](https://github.com/astral-sh/uv) or pip
 
 ### Install dependencies
 
