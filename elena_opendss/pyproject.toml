@@ -8,6 +8,7 @@ dependencies = [
     "matplotlib>=3.10.1",
     "numpy>=2.0.2",
     "pandas>=2.0.0",
+    "pandapower>=2.14.0",
 ]
 
 [dependency-groups]
