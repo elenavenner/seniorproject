@@ -370,6 +370,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "ipykernel" },
+    { name = "jupyterlab" },
     { name = "notebook" },
     { name = "ruff" },
 ]
@@ -387,6 +388,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "ipykernel", specifier = ">=6.30.1" },
+    { name = "jupyterlab", specifier = ">=4.0.0" },
     { name = "notebook", specifier = ">=7.0.0" },
     { name = "ruff" },
 ]
