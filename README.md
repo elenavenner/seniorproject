@@ -4,7 +4,7 @@ Python-based power systems simulation and analysis using OpenDSS, built on the [
 
 ## Prerequisites
 - Python 3.11+
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended) or pip
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ## Install
 
