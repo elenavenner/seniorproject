@@ -6,7 +6,7 @@ Python-based power systems simulation and analysis using OpenDSS, built on the [
 - Python 3.11+
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended) or pip
 
-## Quickstart
+## Install
 
 ```bash
 git clone https://github.com/elenavenner/seniorproject.git
@@ -15,11 +15,4 @@ uv sync
 uv run jupyter notebook notebooks/
 ```
 
-No separate OpenDSS installation required — the simulation engine is bundled via `dss-python`.
 
-### Without uv
-
-```bash
-pip install dss-python numpy matplotlib pandas notebook
-jupyter notebook notebooks/
-```
