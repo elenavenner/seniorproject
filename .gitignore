@@ -1,4 +1,4 @@
-# Large data directories (IEEE test cases, DSS source files)
+# Legacy data directory (contains nested git repo, not tracked)
 elena_opendss/data/
 opendss_testcases/
 
