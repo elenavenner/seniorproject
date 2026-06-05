@@ -1,0 +1,8 @@
+! Yearly load shape definitions for the IEEE 123-bus quasi-static simulation
+! 8760 hourly normalized multipliers (1 full year, hourly resolution)
+! UseActual=No means values are multipliers on each load's rated kW — not actual kW values
+
+New LoadShape.shape_res           npts=8760 interval=1 csvfile=../../../load_profiles/loadshapes/loadshape_res.csv           UseActual=No
+New LoadShape.shape_large_office  npts=8760 interval=1 csvfile=../../../load_profiles/loadshapes/loadshape_large_office.csv  UseActual=No
+New LoadShape.shape_medium_office npts=8760 interval=1 csvfile=../../../load_profiles/loadshapes/loadshape_medium_office.csv UseActual=No
+New LoadShape.shape_restaurant    npts=8760 interval=1 csvfile=../../../load_profiles/loadshapes/loadshape_restaurant.csv    UseActual=No

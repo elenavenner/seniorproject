@@ -1,0 +1,136 @@
+! Yearly quasi-static simulation for the IEEE 123-bus test case
+! Load profiles differentiated by building type:
+!   Residential    - 50 loads (all 20 kW loads + selected 40 kW loads)
+!   Large Office   -  9 loads (3-phase and large delta loads)
+!   Medium Office  - 12 loads (delta 3-phase + selected 40 kW loads)
+!   Restaurant     - 20 loads (unbalanced/delta + selected 40 kW loads)
+
+Compile "IEEE123Master.dss"
+
+! Define the 4 yearly load shapes
+Redirect "IEEE123LoadShapes.dss"
+
+! Add energy meter at the head of the feeder to capture demand interval data
+New EnergyMeter.Feeder Line.L115 1
+
+! ============================================================
+! ASSIGN YEARLY LOAD SHAPES BY BUILDING TYPE
+! ============================================================
+
+! --- RESIDENTIAL (50 loads) ---
+! 20 kW single-phase wye loads (31)
+Load.S2b.yearly=shape_res
+Load.S5c.yearly=shape_res
+Load.S7a.yearly=shape_res
+Load.S10a.yearly=shape_res
+Load.S12b.yearly=shape_res
+Load.S17c.yearly=shape_res
+Load.S31c.yearly=shape_res
+Load.S32c.yearly=shape_res
+Load.S38b.yearly=shape_res
+Load.S39b.yearly=shape_res
+Load.S41c.yearly=shape_res
+Load.S42a.yearly=shape_res
+Load.S45a.yearly=shape_res
+Load.S46a.yearly=shape_res
+Load.S51a.yearly=shape_res
+Load.S55a.yearly=shape_res
+Load.S56b.yearly=shape_res
+Load.S58b.yearly=shape_res
+Load.S59b.yearly=shape_res
+Load.S60a.yearly=shape_res
+Load.S68a.yearly=shape_res
+Load.S70a.yearly=shape_res
+Load.S83c.yearly=shape_res
+Load.S84c.yearly=shape_res
+Load.S86b.yearly=shape_res
+Load.S95b.yearly=shape_res
+Load.S96b.yearly=shape_res
+Load.S102c.yearly=shape_res
+Load.S111a.yearly=shape_res
+Load.S112a.yearly=shape_res
+Load.S114a.yearly=shape_res
+! Selected 40 kW loads classified as residential (19)
+Load.S1a.yearly=shape_res
+Load.S4c.yearly=shape_res
+Load.S9a.yearly=shape_res
+Load.S11a.yearly=shape_res
+Load.S19a.yearly=shape_res
+Load.S29a.yearly=shape_res
+Load.S30c.yearly=shape_res
+Load.S33a.yearly=shape_res
+Load.S50c.yearly=shape_res
+Load.S52a.yearly=shape_res
+Load.S53a.yearly=shape_res
+Load.S63a.yearly=shape_res
+Load.S69a.yearly=shape_res
+Load.S71a.yearly=shape_res
+Load.S77b.yearly=shape_res
+Load.S82a.yearly=shape_res
+Load.S88a.yearly=shape_res
+Load.S98a.yearly=shape_res
+Load.S99b.yearly=shape_res
+
+! --- LARGE OFFICE (9 loads) ---
+! 3-phase balanced loads + large delta loads at bus 76
+Load.S47.yearly=shape_large_office
+Load.S48.yearly=shape_large_office
+Load.S76a.yearly=shape_large_office
+Load.S76b.yearly=shape_large_office
+Load.S76c.yearly=shape_large_office
+Load.S28a.yearly=shape_large_office
+Load.S79a.yearly=shape_large_office
+Load.S80b.yearly=shape_large_office
+Load.S92c.yearly=shape_large_office
+
+! --- MEDIUM OFFICE (12 loads) ---
+! Delta 3-phase at bus 65 + selected 40 kW single-phase loads
+Load.S65a.yearly=shape_medium_office
+Load.S65b.yearly=shape_medium_office
+Load.S65c.yearly=shape_medium_office
+Load.S6c.yearly=shape_medium_office
+Load.S16c.yearly=shape_medium_office
+Load.S20a.yearly=shape_medium_office
+Load.S34c.yearly=shape_medium_office
+Load.S73c.yearly=shape_medium_office
+Load.S74c.yearly=shape_medium_office
+Load.S75c.yearly=shape_medium_office
+Load.S87b.yearly=shape_medium_office
+Load.S90b.yearly=shape_medium_office
+
+! --- RESTAURANT (20 loads) ---
+! Bus 49 (unbalanced 3-phase), delta loads at bus 35, and selected 40 kW loads
+Load.S49a.yearly=shape_restaurant
+Load.S49b.yearly=shape_restaurant
+Load.S49c.yearly=shape_restaurant
+Load.S35a.yearly=shape_restaurant
+Load.S64b.yearly=shape_restaurant
+Load.S66c.yearly=shape_restaurant
+Load.S85c.yearly=shape_restaurant
+Load.S94a.yearly=shape_restaurant
+Load.S100c.yearly=shape_restaurant
+Load.S103c.yearly=shape_restaurant
+Load.S104c.yearly=shape_restaurant
+Load.S106b.yearly=shape_restaurant
+Load.S107b.yearly=shape_restaurant
+Load.S109a.yearly=shape_restaurant
+Load.S113a.yearly=shape_restaurant
+Load.S22b.yearly=shape_restaurant
+Load.S24c.yearly=shape_restaurant
+Load.S37a.yearly=shape_restaurant
+Load.S43b.yearly=shape_restaurant
+Load.S62c.yearly=shape_restaurant
+
+! ============================================================
+! YEARLY SIMULATION SETTINGS
+! ============================================================
+Set CaseName=IEEE123_Yearly
+Set mode=yearly
+Set overloadreport=true
+Set voltexcept=true
+Set demand=true
+
+Set Year=1 Number=8760
+Solve
+
+CloseDI  ! close demand interval meter files
